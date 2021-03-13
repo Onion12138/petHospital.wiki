@@ -9,7 +9,7 @@
 #
 # Host: 139.9.217.28 (MySQL 5.7.31)
 # Database: hospital
-# Generation Time: 2021-03-13 13:06:31 +0000
+# Generation Time: 2021-03-13 13:22:10 +0000
 # ************************************************************
 
 
@@ -51,21 +51,7 @@ CREATE TABLE `case` (
   `create_time` datetime DEFAULT NULL,
   `update_time` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4;
-
-
-
-# Dump of table character
-# ------------------------------------------------------------
-
-DROP TABLE IF EXISTS `character`;
-
-CREATE TABLE `character` (
-  `id` int(11) NOT NULL AUTO_INCREMENT,
-  `name` varchar(20) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `idcharacter_UNIQUE` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4;
 
 
 
@@ -84,7 +70,7 @@ CREATE TABLE `department` (
   `principal` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `principal_idx` (`principal`),
-  CONSTRAINT `principal` FOREIGN KEY (`principal`) REFERENCES `character` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+  CONSTRAINT `principal` FOREIGN KEY (`principal`) REFERENCES `role` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
@@ -133,7 +119,7 @@ CREATE TABLE `exam` (
   `paper_id` int(11) NOT NULL,
   `exam_name` varchar(64) NOT NULL DEFAULT '',
   `creator_id` int(11) NOT NULL,
-  `start_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `start_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`exam_id`),
   KEY `paper_id` (`paper_id`),
   KEY `creator_id` (`creator_id`),
@@ -186,7 +172,7 @@ CREATE TABLE `paper` (
   `adm_id` int(11) NOT NULL,
   `is_deleted` tinyint(1) NOT NULL,
   `duration` int(11) NOT NULL,
-  `paper_created_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `paper_created_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `paper_updated_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`paper_id`),
   KEY `adm_id` (`adm_id`),
@@ -204,11 +190,11 @@ CREATE TABLE `process` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(80) DEFAULT NULL,
   `department_id` int(11) NOT NULL,
-  `character_id` int(11) NOT NULL,
+  `role_id` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `id_UNIQUE` (`id`),
-  KEY `character_id_idx` (`character_id`),
-  CONSTRAINT `character_id` FOREIGN KEY (`character_id`) REFERENCES `character` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
+  KEY `character_id_idx` (`role_id`),
+  CONSTRAINT `role_id` FOREIGN KEY (`role_id`) REFERENCES `role` (`id`) ON DELETE NO ACTION ON UPDATE NO ACTION
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
@@ -251,6 +237,20 @@ CREATE TABLE `question_score` (
   CONSTRAINT `question_score_ibfk_1` FOREIGN KEY (`paper_id`) REFERENCES `paper` (`paper_id`),
   CONSTRAINT `question_score_ibfk_2` FOREIGN KEY (`question_id`) REFERENCES `question` (`question_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+# Dump of table role
+# ------------------------------------------------------------
+
+DROP TABLE IF EXISTS `role`;
+
+CREATE TABLE `role` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(20) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `idcharacter_UNIQUE` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4;
 
 
 
