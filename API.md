@@ -118,8 +118,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 1. 增加考题
 
-- **接口说明：**管理员增加考题
-- **接口地址：**/question/addQuestion
+- **接口说明：** 管理员增加考题
+- **接口地址：** /question/addQuestion
 
 ##### 请求参数
 
@@ -141,11 +141,11 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-        "admId": int,
-        "diseaseId": int,
-				"stem": String,
-      	"option": String(用'|'分隔),
-      	"answer": String
+        "admId": "int",
+       	"diseaseId": "int",
+      	"stem": "String",
+      	"option": "String(用'|'分隔)",
+      	"answer": "String"
     }
 }
 ```
@@ -170,8 +170,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 2. 删除考题
 
-- **接口说明：**管理员删除考题
-- **接口地址：**/question/deleteQuestion
+- **接口说明：** 管理员删除考题
+- **接口地址：** /question/deleteQuestion
 
 ##### 请求参数
 
@@ -193,7 +193,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-       	"questionId": int
+       	"questionId": "int"
     }
 }
 ```
@@ -218,8 +218,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 3. 根据病种查询考题
 
-- **接口说明：**管理员根据病种查询考题
-- **接口地址：**/question/findQuestionByDiseaseId
+- **接口说明：** 管理员根据病种查询考题
+- **接口地址：** /question/findQuestionByDiseaseId
 
 ##### 请求参数
 
@@ -241,7 +241,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-      	diseaseId: int
+      	"diseaseId": "int"
     }
 }
 ```
@@ -262,14 +262,14 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "msg": "success",
     "data": [
       {
-        "questionId": int,
-        "admName": String,
-        "diseaseName": String,
-        "stem": String,
-        "options": List<String>,
-        "answer": String,
-        "questionCreatedTime": String,
-        "questionUpdatedTime": String
+        "questionId": "int",
+        "admName": "String",
+        "diseaseName": "String",
+        "stem": "String",
+        "options": "List<String>",
+        "answer": "String",
+        "questionCreatedTime": "String",
+        "questionUpdatedTime": "String"
       }
     ]
 }
@@ -277,8 +277,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 4. 根据关键词查询考题 
 
-- **接口说明：**管理员根据关键词查询考题
-- **接口地址：**/question/findQuestionByKeyword
+- **接口说明：** 管理员根据关键词查询考题
+- **接口地址：** /question/findQuestionByKeyword
 
 ##### 请求参数
 
@@ -300,7 +300,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-      	"keyword": String
+      	"keyword": "String"
     }
 }
 ```
@@ -321,14 +321,14 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "msg": "success",
     "data": [
       {
-        "questionId": int,
-        "admName": String,
-        "diseaseName": String,
-        "stem": String,
-        "options": List<String>,
-        "answer": String,
-        "questionCreatedTime": String,
-        "questionUpdatedTime": String
+        "questionId": "int",
+        "admName": "String",
+        "diseaseName": "String",
+        "stem": "String",
+        "options": "List<String>",
+        "answer": "String",
+        "questionCreatedTime": "String",
+        "questionUpdatedTime": "String"
       }
     ]
 }
@@ -336,8 +336,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 5. 根据id查询考题 
 
-- **接口说明：**管理员获取考题内容
-- **接口地址：**/question/findQuestionById
+- **接口说明：** 管理员获取考题内容
+- **接口地址：** /question/findQuestionById
 
 ##### 请求参数
 
@@ -359,7 +359,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-      	"questionId": int
+      	"questionId": "int"
     }
 }
 ```
@@ -379,22 +379,22 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "code": 200,
     "msg": "success",
     "data": {
-        "questionId": int,
-        "admName": String,
-        "diseaseName": String,
-        "stem": String,
-        "options": List<String>,
-        "answer": String,
-        "questionCreatedTime": String,
-        "questionUpdatedTime": String
+        "questionId": "int",
+        "admName": "String",
+        "diseaseName": "String",
+        "stem": "String",
+        "options": "List<String>",
+        "answer": "String",
+        "questionCreatedTime": "String",
+        "questionUpdatedTime": "String"
     }
 }
 ```
 
 #### 6. 查询所有考题 
 
-- **接口说明：**管理员获取考题内容
-- **接口地址：**/question/findAll
+- **接口说明：** 管理员获取考题内容
+- **接口地址：** /question/findAll
 
 ##### 请求参数
 
@@ -437,14 +437,14 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "msg": "success",
     "data": [
       {
-        "questionId": int,
-        "admName": String,
-        "diseaseName": String,
-        "stem": String,
-        "options": List<String>,
-        "answer": String,
-        "questionCreatedTime": String,
-        "questionUpdatedTime": String
+        "questionId": "int",
+        "admName": "String",
+        "diseaseName": "String",
+        "stem": "String",
+        "options": "List<String>",
+        "answer": "String",
+        "questionCreatedTime": "String",
+        "questionUpdatedTime": "String"
     	}
     ]
 }
@@ -452,8 +452,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 7. 增加试卷
 
-- **接口说明：**管理员增加试卷
-- **接口地址：**/paper/addPaper
+- **接口说明：** 管理员增加试卷
+- **接口地址：** /paper/addPaper
 
 ##### 请求参数
 
@@ -475,13 +475,13 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-      	"paperName": String,
-      	"admId": int,
-      	"duration": int,
+      	"paperName": "String",
+      	"admId": "int",
+      	"duration": "int",
       	"questions": [
           {
-            "questionId": int,
-            "score": int
+            "questionId": "int",
+            "score": "int"
           }
         ]
     }
@@ -508,8 +508,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 8. 修改试卷
 
-- **接口说明：**管理员修改试卷
-- **接口地址：**/paper/updatePaper
+- **接口说明：** 管理员修改试卷
+- **接口地址：** /paper/updatePaper
 
 ##### 请求参数
 
@@ -531,14 +531,14 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-      	"paperId": int,
-      	"paperName": String,
-      	"admId": int,
-      	"duration": int,
+      	"paperId": "int",
+      	"paperName": "String",
+      	"admId": "int",
+      	"duration": "int",
       	"questions": [
           {
-            "questionId": int,
-            "score": int
+            "questionId": "int",
+            "score": "int"
           }
         ]
     }
@@ -565,8 +565,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 9. 删除试卷
 
-- **接口说明：**管理员删除试卷
-- **接口地址：**/paper/deletePaper
+- **接口说明：** 管理员删除试卷
+- **接口地址：** /paper/deletePaper
 
 ##### 请求参数
 
@@ -588,7 +588,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-				"paperId": int
+	"paperId": "int"
     }
 }
 ```
@@ -613,8 +613,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 10. 获取试卷
 
-- **接口说明：**获取试卷内容
-- **接口地址：**/paper/findPaperById
+- **接口说明：** 获取试卷内容
+- **接口地址：** /paper/findPaperById
 
 ##### 请求参数
 
@@ -636,7 +636,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-				"paperId": int
+	"paperId": "int"
     }
 }
 ```
@@ -657,17 +657,17 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "msg": "success",
     "data": [
         {
-          "paperId": int,
-          "paperName": String,
-          "admName": String,
-          "duration": int,
+          "paperId": "int",
+          "paperName": "String",
+          "admName": "String",
+          "duration": "int",
           "questions": [
             {
-              "questionId": int,
-              "stem": String,
-              "options": List<String>,
-              "answer": String,
-              "score": int
+              "questionId": "int",
+              "stem": "String",
+              "options": "List<String>",
+              "answer": "String",
+              "score": "int"
             }
           ]
       }
@@ -677,8 +677,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 11. 新增考试
 
-- **接口说明：**管理员新增考试
-- **接口地址：**/exam/addExam
+- **接口说明：** 管理员新增考试
+- **接口地址：** /exam/addExam
 
 ##### 请求参数
 
@@ -700,10 +700,10 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-      	"paperId": int,
-      	"examName": String,
-      	"creatorId": int,
-      	"startTime": String
+      	"paperId": "int",
+      	"examName": "String",
+      	"creatorId": "int",
+      	"startTime": "String"
     }
 }
 ```
@@ -728,8 +728,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 12. 获取可用考试
 
-- **接口说明：**用户获取可用考试
-- **接口地址：**/exam/findAvailableExams
+- **接口说明：** 用户获取可用考试
+- **接口地址：** /exam/findAvailableExams
 
 ##### 请求参数
 
@@ -770,12 +770,12 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "msg": "success",
     "data": [
       {
-        "examId": int
-        "paperId": int,
-      	"examName": String,
-      	"admName": String,
-      	"startTime": String,
-        "endTime": String
+        "examId": "int",
+        "paperId": "int",
+      	"examName": "String",
+      	"admName": "String",
+      	"startTime": "String",
+        "endTime": "String"
       }
     ]
 }
@@ -783,8 +783,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 13. 记录分数
 
-- **接口说明：**考试完毕,系统记录用户分数
-- **接口地址：**/exam/saveScore
+- **接口说明：** 考试完毕,系统记录用户分数
+- **接口地址：** /exam/saveScore
 
 ##### 请求参数
 
@@ -806,9 +806,9 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-      	"examId": int,
-      	"usrId": int,
-      	"score": int
+      	"examId": "int",
+      	"usrId": "int",
+      	"score": "int"
     }
 }
 ```
