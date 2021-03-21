@@ -1038,7 +1038,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | :------- | :----- | :------- | :----- |
 | Code     | int    | R        | 响应码 |
 | Msg      | string | R        | &nbsp; |
-| Data     | object | R        | &nbsp; |
+| Data     | object | R        | picture 和 video 字段可选 |
 
 返回示例：
 
@@ -1050,8 +1050,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         {
             "name": "String",
             "message": "String",
-            "picture": "String", // 可能无
-            "video": "String" // 可能无
+            "picture": "String",
+            "video": "String" 
         }
     ]
 }
