@@ -831,7 +831,6 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 }
 ```
 
-  
 ### 医院导览相关
 
 #### 1. 请求布局图
@@ -876,11 +875,13 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data":{[
-        "departmentId": "int",
-        "departmentName": "String",
-        "position": "[int, int, int, int]"
-    ]}
+    "data":[
+        {
+            "departmentId": "int",
+            "departmentName": "String",
+            "position": "[int, int, int, int]"
+        }
+    ]
 }
 ```
 
@@ -934,10 +935,12 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "roleName": "String",
         "picture": "string",
         "equipments": [
-        	"name": "String",
-            "message": "String",
-            "position": "[int, int]",
-            "picture": "String"
+            {
+                "name": "String",
+                "message": "String",
+                "position": "[int, int]",
+                "picture": "String"
+            }
         ]
     }
 }
@@ -990,10 +993,12 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data":{
-        "id": "int",
-        "name": "String"
-    }
+    "data": [
+        {
+            "id": "int",
+            "name": "String"
+        }
+    ]
 }
 ```
 
@@ -1041,12 +1046,14 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data":{[
-        "name": "String",
-        "message": "String",
-        "picture": "String", // 可能无
-        "video": "String" // 可能无
-    ]}
+    "data":[
+        {
+            "name": "String",
+            "message": "String",
+            "picture": "String", // 可能无
+            "video": "String" // 可能无
+        }
+    ]
 }
 ```
   
