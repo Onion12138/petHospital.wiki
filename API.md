@@ -208,8 +208,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| RequestParam | &nbsp;   | O        | 请求参数                        |
-| &emsp;caseId | long   | O        |   病例Id                   |
+| RequestParam | &nbsp;   | R        | 请求参数                        |
+| &emsp;caseId | long   | R        |   病例Id                   |
 ##### 返回结果
 
 | 参数名称 | 类型   | 出现要求 | 描述   |
@@ -246,8 +246,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| RequestParam | &nbsp;   | O        | 请求参数                        |
-| &emsp;caseId | long   | O        |   病例Id                   |
+| RequestParam | &nbsp;   | R        | 请求参数                        |
+| &emsp;caseId | long   | R        |   病例Id                   |
 ##### 返回结果
 
 | 参数名称 | 类型   | 出现要求 | 描述   |
@@ -276,7 +276,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| Body | &nbsp;   | O        | 请求体，参见示例                       |
+| Body | &nbsp;   | R       | 请求体，参见示例                       |
 ```json
 {
     "name": "脱毛症",
@@ -313,7 +313,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| Body | &nbsp;   | O        | 请求体，参见示例                       |
+| Body | &nbsp;   | R        | 请求体，参见示例                       |
 ```json
 {
     "caseId": 0,
