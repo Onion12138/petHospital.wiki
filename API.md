@@ -110,9 +110,54 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 注册
 
-### 病种相关
+### 病种病例相关
 
+#### 1.查找全部病种
+- **接口说明：** 管理员查找全部病种
+- **接口地址：** /disease/findAll
+##### 请求参数
 
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    }
+}
+```
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | 全部病种的树形结构图 |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data":[{
+          "diseaseId": 0,
+          "name": '传染病',
+          "children": [{
+              "diseaseId": 21,
+              "name": '蛔虫病',
+              "children": []
+          }],
+    }]
+}
+```
 
 ### 考试相关
 
