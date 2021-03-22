@@ -149,12 +149,51 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "msg": "success",
     "data":[{
           "diseaseId": 0,
-          "name": '传染病',
+          "name": "传染病",
           "children": [{
               "diseaseId": 21,
-              "name": '蛔虫病',
+              "name": "蛔虫病",
               "children": []
           }],
+    }]
+}
+```
+#### 1.查找全部病例
+- **接口说明：** 管理员查找全部病例
+- **接口地址：** /case/findAll
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| RequestParam | &nbsp;   | O        | 请求参数                        |
+| &emsp;page | int   | O        |   页数号，默认为0                    |
+| &emsp;size | int   | O        |   页面数据条数，默认为10              |
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | 全部病例的分页结果 |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data":[{
+          "caseId": 1,
+          "name": "脱毛症",
+          "inspection": "甲状腺功能减退，肾上腺皮质功能亢进",
+          "diagnosis": "刺激性脱毛症",
+          "treatment": "①勤梳理，每天梳刷被毛，促进血液循环，增进皮肤健康。",
+          "creatTime": xxx,
+          "updateTime: xxx,       
     }]
 }
 ```
