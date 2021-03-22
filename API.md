@@ -197,6 +197,149 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     }]
 }
 ```
+#### 2.查找某个病例
+- **接口说明：** 管理员查找某个病例
+- **接口地址：** /case/findOne
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| RequestParam | &nbsp;   | O        | 请求参数                        |
+| &emsp;caseId | long   | O        |   病例Id                   |
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | 某个病例的数据 |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data":{
+          "caseId": 1,
+          "name": "脱毛症",
+          "inspection": "甲状腺功能减退，肾上腺皮质功能亢进",
+          "diagnosis": "刺激性脱毛症",
+          "treatment": "①勤梳理，每天梳刷被毛，促进血液循环，增进皮肤健康。",
+          "creatTime": xxx,
+          "updateTime: xxx,       
+    }
+}
+```
+#### 3.删除某个病例
+- **接口说明：** 管理员查找某个病例
+- **接口地址：** /case/deleteOne
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| RequestParam | &nbsp;   | O        | 请求参数                        |
+| &emsp;caseId | long   | O        |   病例Id                   |
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | 无 |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data": null
+}
+```
+#### 4.添加某个病例
+- **接口说明：** 管理员添加某个病例
+- **接口地址：** /case/addOne
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body | &nbsp;   | O        | 请求体，参见示例                       |
+```json
+{
+    "name": "脱毛症",
+    "inspection": "甲状腺功能减退，肾上腺皮质功能亢进",
+    "diagnosis": "刺激性脱毛症",
+    "treatment": "①勤梳理，每天梳刷被毛，促进血液循环，增进皮肤健康。"
+}
+```
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | 无 |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data": null
+}
+```
+#### 5.更新某个病例
+- **接口说明：** 管理员更新某个病例
+- **接口地址：** /case/updateOne
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body | &nbsp;   | O        | 请求体，参见示例                       |
+```json
+{
+    "caseId": 0,
+    "name": "脱毛症",
+    "inspection": "甲状腺功能减退，肾上腺皮质功能亢进",
+    "diagnosis": "刺激性脱毛症",
+    "treatment": "①勤梳理，每天梳刷被毛，促进血液循环，增进皮肤健康。"
+}
+```
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | 无 |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data": null
+}
+```
 
 ### 考试相关
 
