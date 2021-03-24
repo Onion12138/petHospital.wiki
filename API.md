@@ -56,8 +56,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 登录
 
-- **接口说明：** 用户登录
-- **接口地址：** /usr/login
+- **接口说明：** 用户登录【普通登录，通过学号以及密码】
+- **接口地址：** /oauth/login/normal
 
 ##### 请求参数
 
@@ -81,8 +81,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-        "usr_email": "xxxx@gmail.com",
-        "password": "xxxxxx"
+        "stuId": "10175101126", // 学号。11位
+        "pwd": "xxxxxx" 
     }
 }
 ```
