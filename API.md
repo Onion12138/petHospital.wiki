@@ -45,18 +45,6 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "code":200,
     "msg":"调用成功",
     "data":{
-       "user": {
-            "id": 1,
-            "status": 1,
-            "password": "e909944090f27e35beb0e966956dfe2e",
-            "userMail": "leodpen@gmail.com",
-            "stuId": "10175101126",
-            "nickName": "LEO D PEN",
-            "avatar": "https://lh3.googleusercontent.com/a-/AOh14GiXVArNJZA_0nl5O5KhejZZxYEA_nJCNRECjsB0=s96-c",
-            "location": "zh-CN",
-            "gender": "未知"
-           },
-        "socialUsrId": "1",
         "token": "wygqljcvhbw"
     }
 }
@@ -69,7 +57,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 #### 登录
 
 - **接口说明：** 用户登录
-- **接口地址：** /oauth/login/normal || /oauth/login/{type}【比如/oauth/login/google】
+- **接口地址：** /usr/login
 
 ##### 请求参数
 
@@ -93,9 +81,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-        "stuId": "10175101126", // 11位
-        "pwd": "xxxxxxxx", // 8位到50位
-        "socialUsrId": "1" // 默认没有，不需要传；如果有，说明是先三方再登录的
+        "usr_email": "xxxx@gmail.com",
+        "password": "xxxxxx"
     }
 }
 ```
@@ -110,80 +97,20 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 示例：
 
-+ 如果是直接学号密码登录，则返回如下，登录成功
-```json
+```
 {
     "code": 200,
     "msg": "success",
     "data":{
         "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
-        "socialUsrId":null,
-        "token":"xxxxxxxxxx" // 以后的请求头需要带上
-    }
-}
-```
-
-+ 如果是三方登录，且已经和用户绑定，则返回如下，登录成功
-```json
-{
-    "code":200,
-    "msg":"调用成功",
-    "data":{
-       "user": {
-            "id": 1,
-            "status": 1,
-            "password": "e909944090f27e35beb0e966956dfe2e",
-            "userMail": "leodpen@gmail.com",
-            "stuId": "10175101126",
-            "nickName": "LEO D PEN",
-            "avatar": "https://lh3.googleusercontent.com/a-/AOh14GiXVArNJZA_0nl5O5KhejZZxYEA_nJCNRECjsB0=s96-c",
-            "location": "zh-CN",
-            "gender": "未知"
-           },
-        "socialUsrId": null,
-        "token": "wygqljcvhbw"
-    }
-}
-```
-
-+ 如果是三方登录，且没有和用户绑定，则返回如下；此时需要条跳转注册，以绑定三方账号;
-```json
-{
-    "code":200,
-    "msg":"调用成功",
-    "data":{
-       "user": null,
-        "socialUsrId":"1",
-        "token": null // 接下来是跳转注册
+        "usrName":"张三",
+        "profileUrl":"https://img.xx.net/afdicew8751.png"
     }
 }
 ```
 
 
 #### 注册
-
-##### 注册【无论是三方or普通都会走到这里】
-
-/oauth/register/all
-
-+ 请求：
-```json
-{
-    "stuId": "10175101126", // 11位
-    "pwd": "xxxxxxxx", // 8位到50位，前端应该做一次重复输入校验
-    "socialUsrId": "1" // 默认没有，不需要传；如果有，说明是先三方再登录的，则是绑定该用户与三方用户
-}
-```
-
-+ 返回
-```json
-{
-    "code":200,
-    "msg":"调用成功",
-    "data": true // 接下来是跳转到登录页面
-}
-```
-
 
 ### 病种病例相关
 
@@ -1200,9 +1127,62 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 ### 角色扮演相关
 
-#### 1. 使用科室+角色，请求流程列表
+#### 1. 请求角色
+- **接口说明：**请求角色列表
+- **接口地址：** /usr/getRoles
 
-- **接口说明：**  使用科室+角色，请求流程列表
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            |        | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body":{}
+}
+```
+
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | &nbsp; |
+
+返回示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data": [
+        {
+            "id": "int",
+            "name": "String",
+            "picture": "String"
+        }
+    ]
+}
+```
+
+
+
+#### 2. 使用角色，请求流程列表
+
+- **接口说明：**  使用角色id，请求流程列表
 - **接口地址：** /usr/findProcessByDepartmentAndRole
 
 ##### 请求参数
@@ -1225,8 +1205,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-        "roleId": "int",
-        "departmentId": "int"
+        "roleId": "int"
     }
 }
 ```
