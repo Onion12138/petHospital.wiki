@@ -69,7 +69,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 #### 登录
 
 - **接口说明：** 用户登录
-- **接口地址：** /usr/login
+- **接口地址：** /oauth/login/normal || /oauth/login/{type}【比如/oauth/login/google】
 
 ##### 请求参数
 
@@ -154,13 +154,36 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "data":{
        "user": null,
         "socialUsrId":"1",
-        "token": null
+        "token": null // 接下来是跳转注册
     }
 }
 ```
 
 
 #### 注册
+
+##### 注册【无论是三方or普通都会走到这里】
+
+/oauth/register/all
+
++ 请求：
+```json
+{
+    "stuId": "10175101126", // 11位
+    "pwd": "xxxxxxxx", // 8位到50位，前端应该做一次重复输入校验
+    "socialUsrId": "1" // 默认没有，不需要传；如果有，说明是先三方再登录的，则是绑定该用户与三方用户
+}
+```
+
++ 返回
+```json
+{
+    "code":200,
+    "msg":"调用成功",
+    "data": true // 接下来是跳转到登录页面
+}
+```
+
 
 ### 病种病例相关
 
