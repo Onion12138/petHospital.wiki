@@ -45,6 +45,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "code":200,
     "msg":"调用成功",
     "data":{
+        "user": "",
         "token": "wygqljcvhbw"
     }
 }
