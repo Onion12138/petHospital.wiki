@@ -56,8 +56,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 #### 登录
 
-- **接口说明：** 用户登录【普通登录，通过学号以及密码】
-- **接口地址：** /oauth/login/normal
+- **接口说明：** 用户登录
+- **接口地址：** /usr/login
 
 ##### 请求参数
 
@@ -81,8 +81,8 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-        "stuId": "10175101126", // 学号。11位
-        "pwd": "xxxxxx" 
+        "usr_email": "xxxx@gmail.com",
+        "password": "xxxxxx"
     }
 }
 ```
@@ -1062,11 +1062,11 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 ### 医院导览相关
 
-#### 1. 请求布局图
+#### 1. 请求所有科室信息
 
 
-- **接口说明：** 请求布局图
-- **接口地址：** /usr/getLayout
+- **接口说明：** 请求所有科室信息
+- **接口地址：** /usr/getDepartments
 
 ##### 请求参数
 
@@ -1106,72 +1106,22 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "msg": "success",
     "data":[
         {
-            "departmentId": "int",
-            "departmentName": "String",
-            "position": "[int, int, int, int]"
+            "id": "int",
+            "name": "String",
+            "message": "String",
+            "roleName": "String",
+            "picture": "String",
+            "position": "[int, int, int, int]",
+            "equipments": [
+                {
+                    "name": "String",
+                    "message": "String",
+                    "position": "[int, int]",
+                    "picture": "String"
+                }
+            ]
         }
     ]
-}
-```
-
-#### 2. 使用科室 id 请求科室具体信息
-
-- **接口说明：** 使用科室 id 请求科室具体信息
-- **接口地址：** /usr/findDepartmentMsgById
-
-##### 请求参数
-
-| 参数名称        | 类型   | 出现要求 | 描述                                  |
-| :-------------- | :----- | :------- | :------------------------------------ |
-| Header          | &nbsp; | R        | 请求报文头                            |
-| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
-| &emsp;version   | string | R        | 接口版本号                            |
-| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| Body            |        | R        | 见示例                                |
-
-请求示例：
-
-```json
-{
-    "header":{
-        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
-        "version":"1.0",
-        "timestamp":1502870664
-    },
-    "body":{
-        "departmentId": "int"
-    }
-}
-```
-
-##### 返回结果
-
-| 参数名称 | 类型   | 出现要求 | 描述   |
-| :------- | :----- | :------- | :----- |
-| Code     | int    | R        | 响应码 |
-| Msg      | string | R        | &nbsp; |
-| Data     | object | R        | &nbsp; |
-
-返回示例：
-
-```json
-{
-    "code": 200,
-    "msg": "success",
-    "data":{
-        "name": "String",
-        "message": "String",
-        "roleName": "String",
-        "picture": "string",
-        "equipments": [
-            {
-                "name": "String",
-                "message": "String",
-                "position": "[int, int]",
-                "picture": "String"
-            }
-        ]
-    }
 }
 ```
 
@@ -1285,7 +1235,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     ]
 }
 ```
-  
+
 ## 附录
 
 ### A 响应码
