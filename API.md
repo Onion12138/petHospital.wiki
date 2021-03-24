@@ -110,7 +110,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 示例：
 
-+ 如果是直接学号密码登录，则返回如下
++ 如果是直接学号密码登录，则返回如下，登录成功
 ```json
 {
     "code": 200,
@@ -123,15 +123,38 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 }
 ```
 
-+ 如果是三方登录，则返回如下
++ 如果是三方登录，且已经和用户绑定，则返回如下，登录成功
 ```json
 {
-    "code": 200,
-    "msg": "success",
+    "code":200,
+    "msg":"调用成功",
     "data":{
-        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
-        "socialUsrId":null,
-        "token":"xxxxxxxxxx" // 以后的请求头需要带上
+       "user": {
+            "id": 1,
+            "status": 1,
+            "password": "e909944090f27e35beb0e966956dfe2e",
+            "userMail": "leodpen@gmail.com",
+            "stuId": "10175101126",
+            "nickName": "LEO D PEN",
+            "avatar": "https://lh3.googleusercontent.com/a-/AOh14GiXVArNJZA_0nl5O5KhejZZxYEA_nJCNRECjsB0=s96-c",
+            "location": "zh-CN",
+            "gender": "未知"
+           },
+        "socialUsrId": null,
+        "token": "wygqljcvhbw"
+    }
+}
+```
+
++ 如果是三方登录，且没有和用户绑定，则返回如下；此时需要条跳转注册，以绑定三方账号;
+```json
+{
+    "code":200,
+    "msg":"调用成功",
+    "data":{
+       "user": null,
+        "socialUsrId":"1",
+        "token": null
     }
 }
 ```
