@@ -81,8 +81,9 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-        "usr_email": "xxxx@gmail.com",
-        "password": "xxxxxx"
+        "stuId": "10175101126", // 11位
+        "pwd": "xxxxxxxx", // 8位到50位
+        "socialUsrId": "1" // 默认没有，不需要传；如果有，说明是先三方再登录的
     }
 }
 ```
