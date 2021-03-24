@@ -97,14 +97,15 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 示例：
 
+ + 如果是直接学号密码登录，则返回
 ```
 {
     "code": 200,
     "msg": "success",
     "data":{
         "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
-        "usrName":"张三",
-        "profileUrl":"https://img.xx.net/afdicew8751.png"
+        "socialUsrId":null,
+        "token":"xxxxxxxxxx" // 以后的请求头需要带上
     }
 }
 ```
