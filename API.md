@@ -98,8 +98,21 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 示例：
 
- + 如果是直接学号密码登录，则返回
++ 如果是直接学号密码登录，则返回如下
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "socialUsrId":null,
+        "token":"xxxxxxxxxx" // 以后的请求头需要带上
+    }
+}
 ```
+
++ 如果是三方登录，则返回如下
+```json
 {
     "code": 200,
     "msg": "success",
