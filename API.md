@@ -45,7 +45,18 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "code":200,
     "msg":"调用成功",
     "data":{
-        "user": "",
+       "user": {
+            "id": 1,
+            "status": 1,
+            "password": "e909944090f27e35beb0e966956dfe2e",
+            "userMail": "leodpen@gmail.com",
+            "stuId": "10175101126",
+            "nickName": "LEO D PEN",
+            "avatar": "https://lh3.googleusercontent.com/a-/AOh14GiXVArNJZA_0nl5O5KhejZZxYEA_nJCNRECjsB0=s96-c",
+            "location": "zh-CN",
+            "gender": "未知"
+           },
+        "socialUsrId": "1",
         "token": "wygqljcvhbw"
     }
 }
