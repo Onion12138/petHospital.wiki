@@ -876,7 +876,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-				"paperId": "int"
+	"paperId": "int"
     }
 }
 ```
@@ -924,7 +924,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "timestamp":1502870664
     },
     "body":{
-				"paperId": "int"
+	"paperId": "int"
     }
 }
 ```
@@ -947,6 +947,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         {
           "paperId": "int",
           "paperName": "String",
+          "admId": "int",
           "admName": "String",
           "duration": "int",
           "questions": [
@@ -963,7 +964,63 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 }
 ```
 
-#### 12. 新增考试
+#### 12. 获取所有试卷列表
+
+- **接口说明：** 获取试卷内容
+- **接口地址：** /paper/findAll
+
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            | &nbsp; | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body": null
+}
+```
+
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | &nbsp; |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "请求成功",
+    "data": [
+        {
+            "paperId": "int",
+            "paperName": "String",
+            "admId": "int",
+            "admName": "String",
+            "duration": "int",
+            "paperCreatedTime": "String",
+            "paperUpdatedTime": "String",
+        }
+    ]
+}
+```
+
+#### 13. 新增考试
 
 - **接口说明：** 管理员新增考试
 - **接口地址：** /exam/addExam
@@ -1014,7 +1071,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 }
 ```
 
-#### 13. 获取可用考试
+#### 14. 获取可用考试
 
 - **接口说明：** 用户获取可用考试
 - **接口地址：** /exam/findAvailableExams
@@ -1061,6 +1118,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "examId": "int",
         "paperId": "int",
       	"examName": "String",
+        "admId": "int",
       	"admName": "String",
       	"startTime": "String",
         "endTime": "String"
@@ -1069,7 +1127,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 }
 ```
 
-#### 14. 记录分数
+#### 15. 记录分数
 
 - **接口说明：** 考试完毕,系统记录用户分数
 - **接口地址：** /exam/saveScore
@@ -1116,71 +1174,6 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "code": 200,
     "msg": "success",
     "data": null
-}
-```
-
-### 医院导览相关
-
-#### 1. 请求所有科室信息
-
-
-- **接口说明：** 请求所有科室信息
-- **接口地址：** /usr/getDepartments
-
-##### 请求参数
-
-| 参数名称        | 类型   | 出现要求 | 描述                                  |
-| :-------------- | :----- | :------- | :------------------------------------ |
-| Header          | &nbsp; | R        | 请求报文头                            |
-| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
-| &emsp;version   | string | R        | 接口版本号                            |
-| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-
-请求示例：
-
-```json
-{
-    "header":{
-        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
-        "version":"1.0",
-        "timestamp":1502870664
-    },
-    "body":{}
-}
-```
-
-##### 返回结果
-
-| 参数名称 | 类型   | 出现要求 | 描述   |
-| :------- | :----- | :------- | :----- |
-| Code     | int    | R        | 响应码 |
-| Msg      | string | R        | &nbsp; |
-| Data     | object | R        | &nbsp; |
-
-返回示例：
-
-```json
-{
-    "code": 200,
-    "msg": "success",
-    "data":[
-        {
-            "id": "int",
-            "name": "String",
-            "message": "String",
-            "roleName": "String",
-            "picture": "String",
-            "position": "[int, int, int, int]",
-            "equipments": [
-                {
-                    "name": "String",
-                    "message": "String",
-                    "position": "[int, int]",
-                    "picture": "String"
-                }
-            ]
-        }
-    ]
 }
 ```
 
