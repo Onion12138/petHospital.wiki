@@ -766,7 +766,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
       	"paperName": "String",
       	"admId": "int",
       	"duration": "int",
-      	"questions": [
+      	"questionScores": [
           {
             "questionId": "int",
             "score": "int"
