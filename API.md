@@ -1119,7 +1119,14 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
                     "position": "[int, int]",
                     "picture": "String"
                 }
-            ]
+            ],
+            "medicine": [
+                {
+                    "name": "String",
+                    "message": "String",
+                    "picture": "String"
+                }
+            ] // 在药房中才会有 medicine，否则为空数组
         }
     ]
 }
