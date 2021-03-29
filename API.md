@@ -373,7 +373,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admId": "int",
        	"diseaseId": "int",
       	"stem": "String",
-      	"option": "String(用'|'分隔)",
+      	"choice": "String(用'|'分隔)",
       	"answer": "String"
     }
 }
@@ -495,7 +495,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admName": "String",
         "diseaseName": "String",
         "stem": "String",
-        "options": "List<String>",
+        "choices": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -554,7 +554,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admName": "String",
         "diseaseName": "String",
         "stem": "String",
-        "options": "List<String>",
+        "choices": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -612,7 +612,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admName": "String",
         "diseaseName": "String",
         "stem": "String",
-        "options": "List<String>",
+        "choices": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -670,7 +670,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admName": "String",
         "diseaseName": "String",
         "stem": "String",
-        "options": "List<String>",
+        "choices": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -894,7 +894,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
             {
               "questionId": "int",
               "stem": "String",
-              "options": "List<String>",
+              "choices": "List<String>",
               "answer": "String",
               "score": "int"
             }
