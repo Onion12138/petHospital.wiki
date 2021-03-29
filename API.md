@@ -373,7 +373,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admId": "int",
        	"diseaseId": "int",
       	"stem": "String",
-      	"choice": "String(用'|'分隔)",
+      	"option": "String(用'|'分隔)",
       	"answer": "String"
     }
 }
@@ -495,7 +495,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admName": "String",
         "diseaseName": "String",
         "stem": "String",
-        "choices": "List<String>",
+        "options": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -554,7 +554,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admName": "String",
         "diseaseName": "String",
         "stem": "String",
-        "choices": "List<String>",
+        "options": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -612,7 +612,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admName": "String",
         "diseaseName": "String",
         "stem": "String",
-        "choices": "List<String>",
+        "options": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -670,7 +670,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admName": "String",
         "diseaseName": "String",
         "stem": "String",
-        "choices": "List<String>",
+        "options": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -894,7 +894,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
             {
               "questionId": "int",
               "stem": "String",
-              "choices": "List<String>",
+              "options": "List<String>",
               "answer": "String",
               "score": "int"
             }
@@ -1120,7 +1120,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
                     "picture": "String"
                 }
             ],
-            "medicine": [
+            "medicines": [
                 {
                     "name": "String",
                     "message": "String",
@@ -1190,7 +1190,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 #### 2. 使用角色，请求流程列表
 
 - **接口说明：**  使用角色id，请求流程列表
-- **接口地址：** /simulation/findProcessByDepartmentAndRole
+- **接口地址：** /simulation/findProcessByRoleId
 
 ##### 请求参数
 
