@@ -137,10 +137,10 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 ```
 ##### 返回结果
 
-| 参数名称 | 类型   | 出现要求 | 描述   |
-| :------- | :----- | :------- | :----- |
-| Code     | int    | R        | 响应码 |
-| Msg      | string | R        | &nbsp; |
+| 参数名称 | 类型   | 出现要求 | 描述                 |
+| :------- | :----- | :------- | :------------------- |
+| Code     | int    | R        | 响应码               |
+| Msg      | string | R        | &nbsp;               |
 | Data     | object | R        | 全部病种的树形结构图 |
 
 示例：
@@ -171,15 +171,15 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| RequestParam | &nbsp;   | O        | 请求参数                        |
-| &emsp;page | int   | O        |   页数号，默认为0                    |
-| &emsp;size | int   | O        |   页面数据条数，默认为10              |
+| RequestParam    | &nbsp; | O        | 请求参数                              |
+| &emsp;page      | int    | O        | 页数号，默认为0                       |
+| &emsp;size      | int    | O        | 页面数据条数，默认为10                |
 ##### 返回结果
 
-| 参数名称 | 类型   | 出现要求 | 描述   |
-| :------- | :----- | :------- | :----- |
-| Code     | int    | R        | 响应码 |
-| Msg      | string | R        | &nbsp; |
+| 参数名称 | 类型   | 出现要求 | 描述               |
+| :------- | :----- | :------- | :----------------- |
+| Code     | int    | R        | 响应码             |
+| Msg      | string | R        | &nbsp;             |
 | Data     | object | R        | 全部病例的分页结果 |
 
 示例：
@@ -210,14 +210,14 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| RequestParam | &nbsp;   | R        | 请求参数                        |
-| &emsp;caseId | long   | R        |   病例Id                   |
+| RequestParam    | &nbsp; | R        | 请求参数                              |
+| &emsp;caseId    | long   | R        | 病例Id                                |
 ##### 返回结果
 
-| 参数名称 | 类型   | 出现要求 | 描述   |
-| :------- | :----- | :------- | :----- |
-| Code     | int    | R        | 响应码 |
-| Msg      | string | R        | &nbsp; |
+| 参数名称 | 类型   | 出现要求 | 描述           |
+| :------- | :----- | :------- | :------------- |
+| Code     | int    | R        | 响应码         |
+| Msg      | string | R        | &nbsp;         |
 | Data     | object | R        | 某个病例的数据 |
 
 示例：
@@ -248,15 +248,15 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| RequestParam | &nbsp;   | R        | 请求参数                        |
-| &emsp;caseId | long   | R        |   病例Id                   |
+| RequestParam    | &nbsp; | R        | 请求参数                              |
+| &emsp;caseId    | long   | R        | 病例Id                                |
 ##### 返回结果
 
 | 参数名称 | 类型   | 出现要求 | 描述   |
 | :------- | :----- | :------- | :----- |
 | Code     | int    | R        | 响应码 |
 | Msg      | string | R        | &nbsp; |
-| Data     | object | R        | 无 |
+| Data     | object | R        | 无     |
 
 示例：
 
@@ -278,7 +278,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| Body | &nbsp;   | R       | 请求体，参见示例                       |
+| Body            | &nbsp; | R        | 请求体，参见示例                      |
 ```json
 {
     "name": "脱毛症",
@@ -293,7 +293,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | :------- | :----- | :------- | :----- |
 | Code     | int    | R        | 响应码 |
 | Msg      | string | R        | &nbsp; |
-| Data     | object | R        | 无 |
+| Data     | object | R        | 无     |
 
 示例：
 
@@ -315,7 +315,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
 | &emsp;version   | string | R        | 接口版本号                            |
 | &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
-| Body | &nbsp;   | R        | 请求体，参见示例                       |
+| Body            | &nbsp; | R        | 请求体，参见示例                      |
 ```json
 {
     "caseId": 0,
@@ -331,7 +331,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | :------- | :----- | :------- | :----- |
 | Code     | int    | R        | 响应码 |
 | Msg      | string | R        | &nbsp; |
-| Data     | object | R        | 无 |
+| Data     | object | R        | 无     |
 
 示例：
 
@@ -373,7 +373,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admId": "int",
        	"diseaseId": "int",
       	"stem": "String",
-      	"option": "String(用'|'分隔)",
+      	"choice": "String(用'|'分隔)",
       	"answer": "String"
     }
 }
@@ -393,7 +393,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data":{}
+    "data": null
 }
 ```
 
@@ -441,7 +441,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data":{}
+    "data": null
 }
 ```
 
@@ -492,10 +492,12 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "data": [
       {
         "questionId": "int",
+        "admId": "int",
         "admName": "String",
+        "diseaseId": "int",
         "diseaseName": "String",
         "stem": "String",
-        "options": "List<String>",
+        "choices": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -551,10 +553,12 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "data": [
       {
         "questionId": "int",
+        "admId": "int",
         "admName": "String",
+        "diseaseId": "int",
         "diseaseName": "String",
         "stem": "String",
-        "options": "List<String>",
+        "choices": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -609,10 +613,12 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "msg": "success",
     "data": {
         "questionId": "int",
+     		"admId": "int",
         "admName": "String",
+      	"diseaseId": "int",
         "diseaseName": "String",
         "stem": "String",
-        "options": "List<String>",
+        "choices": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
@@ -644,9 +650,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "version":"1.0",
         "timestamp":1502870664
     },
-    "body":{
-      	
-    }
+    "body": null
 }
 ```
 
@@ -667,19 +671,74 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
     "data": [
       {
         "questionId": "int",
+        "admId": "int",
         "admName": "String",
+        "diseaseId": "int",
         "diseaseName": "String",
         "stem": "String",
-        "options": "List<String>",
+        "choices": "List<String>",
         "answer": "String",
         "questionCreatedTime": "String",
         "questionUpdatedTime": "String"
     	}
     ]
+
+```
+
+#### 7. 更新考题 
+
+- **接口说明：** 管理员更新考题内容
+- **接口地址：** /question/updateQuestion
+
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            | &nbsp; | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body":{
+      	"questionId": "int",
+        "admId": "int",
+       	"diseaseId": "int",
+      	"stem": "String",
+      	"choice": "String(用'|'分隔)",
+      	"answer": "String"
+    }
 }
 ```
 
-#### 7. 增加试卷
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | &nbsp; |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data": null
+}
+```
+
+#### 8. 增加试卷
 
 - **接口说明：** 管理员增加试卷
 - **接口地址：** /paper/addPaper
@@ -731,11 +790,11 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data": {}
+    "data": null
 }
 ```
 
-#### 8. 修改试卷
+#### 9. 修改试卷
 
 - **接口说明：** 管理员修改试卷
 - **接口地址：** /paper/updatePaper
@@ -788,11 +847,11 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data": {}
+    "data": null
 }
 ```
 
-#### 9. 删除试卷
+#### 10. 删除试卷
 
 - **接口说明：** 管理员删除试卷
 - **接口地址：** /paper/deletePaper
@@ -836,13 +895,13 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data": {}
+    "data": null
 }
 ```
 
-#### 10. 获取试卷
+#### 11. 用户获取试卷内容
 
-- **接口说明：** 获取试卷内容
+- **接口说明：** 用户获取试卷内容
 - **接口地址：** /paper/findPaperById
 
 ##### 请求参数
@@ -894,7 +953,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
             {
               "questionId": "int",
               "stem": "String",
-              "options": "List<String>",
+              "choices": "List<String>",
               "answer": "String",
               "score": "int"
             }
@@ -904,7 +963,64 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 }
 ```
 
-#### 11. 新增考试
+#### 12. 获取所有试卷列表
+
+- **接口说明：** 管理员获取所有试卷列表
+- **接口地址：** /paper/findAll
+
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            | &nbsp; | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body": null
+}
+```
+
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        | &nbsp; |
+
+示例：
+
+```json
+{
+    "code": 200,
+    "msg": "请求成功",
+    "data": [
+        {
+            "paperId": "int",
+            "paperName": "String",
+            "admId": "int",
+            "admName": "String",
+            "duration": "int",
+            "paperCreatedTime": "2021-03-25 16:27",
+            "paperUpdatedTime": "2021-03-25 16:27",
+            "questions": null
+        }
+    ]
+}
+```
+
+#### 13. 新增考试
 
 - **接口说明：** 管理员新增考试
 - **接口地址：** /exam/addExam
@@ -951,11 +1067,11 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data": {}
+    "data": null
 }
 ```
 
-#### 12. 获取可用考试
+#### 14. 获取可用考试
 
 - **接口说明：** 用户获取可用考试
 - **接口地址：** /exam/findAvailableExams
@@ -979,7 +1095,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "version":"1.0",
         "timestamp":1502870664
     },
-    "body": {}
+    "body": null
 }
 ```
 
@@ -1002,6 +1118,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "examId": "int",
         "paperId": "int",
       	"examName": "String",
+        "admId": "int",
       	"admName": "String",
       	"startTime": "String",
         "endTime": "String"
@@ -1010,7 +1127,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 }
 ```
 
-#### 13. 记录分数
+#### 15. 记录分数
 
 - **接口说明：** 考试完毕,系统记录用户分数
 - **接口地址：** /exam/saveScore
@@ -1056,7 +1173,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 {
     "code": 200,
     "msg": "success",
-    "data": {}
+    "data": null
 }
 ```
 
@@ -1120,7 +1237,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
                     "picture": "String"
                 }
             ],
-            "medicines": [
+            "medicine": [
                 {
                     "name": "String",
                     "message": "String",
@@ -1190,7 +1307,7 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 #### 2. 使用角色，请求流程列表
 
 - **接口说明：**  使用角色id，请求流程列表
-- **接口地址：** /simulation/findProcessByRoleId
+- **接口地址：** /simulation/findProcessByDepartmentAndRole
 
 ##### 请求参数
 
@@ -1272,10 +1389,10 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 
 ##### 返回结果
 
-| 参数名称 | 类型   | 出现要求 | 描述   |
-| :------- | :----- | :------- | :----- |
-| Code     | int    | R        | 响应码 |
-| Msg      | string | R        | &nbsp; |
+| 参数名称 | 类型   | 出现要求 | 描述                      |
+| :------- | :----- | :------- | :------------------------ |
+| Code     | int    | R        | 响应码                    |
+| Msg      | string | R        | &nbsp;                    |
 | Data     | object | R        | picture 和 video 字段可选 |
 
 返回示例：
@@ -1306,4 +1423,4 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 | 302    | 无效调用凭证【比如没有登录】 |
 | 303    | 参数不正确                   |
 | 500    | 系统内部错误                 |
-| 999    | 处理失败                       |
+| 999    | 处理失败                     |
