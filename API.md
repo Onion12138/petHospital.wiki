@@ -1190,7 +1190,9 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "version":"1.0",
         "timestamp":1502870664
     },
-    "body": null
+    "body": {
+        "usrId": "int"
+    }
 }
 ```
 
@@ -1216,7 +1218,10 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
         "admId": "int",
       	"admName": "String",
       	"startTime": "String",
-        "endTime": "String"
+        "endTime": "String",
+        "totalScore": "int",
+        "questionNums": "int",
+        "finished": "bool"
       }
     ]
 }
