@@ -1512,6 +1512,274 @@ HTTP通讯及报文BASE64编码均采用UTF-8字符集编码格式。
 }
 ```
 
+### 角色扮演后台
+
+#### 1. 获取所有流程
+
+- **接口说明：**获取所有流程的信息
+- **接口地址：**/simulation/findAllProcess
+
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            |        | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body":{
+    }
+}
+```
+
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        |        |
+
+返回示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data":[
+        {
+            "id": "Integer",
+            "name": "String",
+            "roleId": "Integer"
+        }
+    ]
+}
+```
+
+#### 2. 删除流程
+
+- **接口说明：**通过流程的 id 删除流程
+- **接口地址：**/simulation/deleteProcessById
+
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            |        | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body":{
+        "id": "Integer"
+    }
+}
+```
+
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        |        |
+
+返回示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data": null
+}
+```
+
+#### 3. 添加流程
+
+- **接口说明：**添加流程，和流程中所有的步骤，一起添加
+- **接口地址：**/simulation/addProcessWithSteps
+
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            |        | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body":{
+        "name": "String",
+        "roleId": "Integer",
+        "steps": [
+            {
+                "name": "String",
+                "message": "String",
+                "picture": "String",
+                "video": "String",
+            }
+        ]
+    }
+}
+```
+
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        |        |
+
+返回示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data": null
+}
+```
+
+#### 4. 更新流程
+
+- **接口说明：**更新流程名、流程所属角色
+- **接口地址：**/simulation/updateProcess
+
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            |        | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body":{
+        "id": "Integer",
+        "name": "String",
+        "roleId": "Integer"
+    }
+}
+```
+
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述   |
+| :------- | :----- | :------- | :----- |
+| Code     | int    | R        | 响应码 |
+| Msg      | string | R        | &nbsp; |
+| Data     | object | R        |        |
+
+返回示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data": null
+}
+```
+
+#### 5. 更新步骤
+
+- **接口说明：**更新步骤的内容
+- **接口地址：**/simulation/updateStep
+
+##### 请求参数
+
+| 参数名称        | 类型   | 出现要求 | 描述                                  |
+| :-------------- | :----- | :------- | :------------------------------------ |
+| Header          | &nbsp; | R        | 请求报文头                            |
+| &emsp;token     | string | R        | 用户登录后token，没有登录则为空字符串 |
+| &emsp;version   | string | R        | 接口版本号                            |
+| &emsp;timestamp | long   | R        | 当前UNIX时间戳                        |
+| Body            |        | R        | 见示例                                |
+
+请求示例：
+
+```json
+{
+    "header":{
+        "token":"CA64A439E7C344B0BA7F5C825E17C7AB",
+        "version":"1.0",
+        "timestamp":1502870664
+    },
+    "body":{
+        "id": "Integer",
+        "name": "String",
+        "message": "String",
+        "picture": "String",
+        "video": "String"
+    }
+}
+```
+
+##### 返回结果
+
+| 参数名称 | 类型   | 出现要求 | 描述                      |
+| :------- | :----- | :------- | :------------------------ |
+| Code     | int    | R        | 响应码                    |
+| Msg      | string | R        | &nbsp;                    |
+| Data     | object | R        | picture 和 video 字段可选 |
+
+返回示例：
+
+```json
+{
+    "code": 200,
+    "msg": "success",
+    "data":[
+        {
+            "id": "Integer",
+            "name": "String",
+            "roleId": "Integer"
+        }
+    ]
+}
+```
+
 ## 附录
 
 ### A 响应码
